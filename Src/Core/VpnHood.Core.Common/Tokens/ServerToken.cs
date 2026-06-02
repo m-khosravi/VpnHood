@@ -16,6 +16,10 @@ public class ServerToken
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string HostName { get; set; }
 
+    [JsonPropertyName("snihname")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? SniHostName { get; set; }
+
     [JsonPropertyName("hport")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required int HostPort { get; set; }

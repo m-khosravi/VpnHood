@@ -49,6 +49,7 @@ public class HttpStream : ChunkStream
                 "Content-Type: application/octet-stream\r\n" +
                 "Cache-Control: no-store\r\n" +
                 "Transfer-Encoding: chunked\r\n" +
+                $"X-Padding: {new string('a', Random.Shared.Next(10, 50))}\r\n" +
                 "\r\n";
         }
 
@@ -58,6 +59,7 @@ public class HttpStream : ChunkStream
             "Content-Type: application/octet-stream\r\n" +
             "Cache-Control: no-store\r\n" +
             "Transfer-Encoding: chunked\r\n" +
+            $"X-Padding: {new string('a', Random.Shared.Next(10, 50))}\r\n" +
             "\r\n";
     }
 
