@@ -82,6 +82,7 @@ internal class ConnectorServiceBase : IDisposable
             .Append("User-Agent: Hood\r\n")
             .Append($"X-Buffered: {UseBuffer}\r\n")
             .Append($"X-ProtocolVersion: {protocolVersion}\r\n")
+            .Append($"X-Padding: {new string('a', Random.Shared.Next(10, 50))}\r\n")
             .Append($"X-ConnectionId: {connectionId}\r\n")
             .Append($"X-BinaryStream: {streamType}\r\n")
             .Append("\r\n");
@@ -102,6 +103,7 @@ internal class ConnectorServiceBase : IDisposable
             .Append($"Host: {VpnEndPoint.HostName}\r\n")
             .Append($"X-Buffered: {UseBuffer}\r\n")
             .Append($"X-ProtocolVersion: {ProtocolVersion}\r\n")
+            .Append($"X-Padding: {new string('a', Random.Shared.Next(10, 50))}\r\n")
             .Append($"X-ConnectionId: {connection.ConnectionId}\r\n")
             .Append("Upgrade: websocket\r\n")
             .Append("Connection: Upgrade\r\n")
@@ -192,11 +194,12 @@ internal class ConnectorServiceBase : IDisposable
         var sslStream = new SslStream(tcpClient.GetStream(), true, UserCertificateValidationCallback);
         try {
             var hostName = VpnEndPoint.HostName;
+            var sniHostName = VpnEndPoint.SniHostName ?? VpnEndPoint.HostName;
             VhLogger.Instance.LogDebug(GeneralEventId.Request, "TLS Authenticating... HostName: {HostName}",
                 VhLogger.FormatHostName(hostName));
 
             await sslStream.AuthenticateAsClientAsync(new SslClientAuthenticationOptions {
-                TargetHost = hostName,
+                TargetHost = sniHostName,
                 EnabledSslProtocols = SslProtocols.None // auto
             }, cancellationToken).Vhc();
 

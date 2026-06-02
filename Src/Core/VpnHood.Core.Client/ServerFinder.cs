@@ -54,7 +54,7 @@ public class ServerFinder(
             // select forced endpoints for each server token
             return serverTokens
                 .SelectMany(serverToken => customServerEndpoints.Select(ep =>
-                    new VpnEndPoint(ep, serverToken.HostName, serverToken.CertificateHash, serverToken.PathBase)))
+                    new VpnEndPoint(ep, serverToken.HostName, serverToken.SniHostName, serverToken.CertificateHash, serverToken.PathBase)))
                 .Where(x =>
                     includeIpV6 || // accept any IPv6 if allowed
                     x.TcpEndPoint.IsV4() ||
@@ -70,7 +70,7 @@ public class ServerFinder(
                     serverToken, endPointStrategy, cancellationToken);
 
                 return endpoints.Select(ep => new VpnEndPoint(
-                    ep, serverToken.HostName, serverToken.CertificateHash, serverToken.PathBase));
+                    ep, serverToken.HostName, serverToken.SniHostName, serverToken.CertificateHash, serverToken.PathBase));
             }
             catch (Exception ex) {
                 itemExceptions.Add((ex, serverToken));
